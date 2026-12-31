@@ -20,4 +20,13 @@
 # index.html carries the current asset hashes, so it must never be served stale.
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+# Every response: no framing, no MIME sniffing, no referrer. The Content-Security-Policy is
+# report-only, so a violation is logged in the browser console and nothing is blocked. connect-src
+# lists the default endpoints in src/lib/config.ts; a build that points a VITE_* URL elsewhere must
+# add that host here.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rpc.cookiescan.io wss://wss.cookiescan.io https://api.cookiescan.io https://agg.cookiebox.app https://swap.cookiescan.io; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

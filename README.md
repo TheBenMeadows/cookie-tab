@@ -1,5 +1,7 @@
 # Cookie Tab
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TheBenMeadows/cookie-tab/badge)](https://scorecard.dev/viewer/?uri=github.com/TheBenMeadows/cookie-tab)
+
 Invoices and tip jars on Cookie Chain that a payer can settle from the token they actually hold.
 
 Fill in a form and you get a short link and a QR code, priced in a token or in dollars. Whoever opens it connects a wallet and pays. A payer holding a different supported token gets Cookiebox and Candy Shop quoted, the better route checked against their own balances, and, when the route and the payment fit one transaction, both signed together. A route too long for that falls back to swapping first and paying second, and says so before anything is signed. An invoice reference goes on chain with the payment, so the jar can say whether that invoice is paid and hand out a receipt page anyone can check against the explorer.
